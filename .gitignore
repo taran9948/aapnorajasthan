@@ -1,0 +1,22 @@
+# Secrets and local environment configuration
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies and generated builds
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/.output/
+**/.vinxi/
+**/.vite/
+**/.tanstack/
+**/.nitro/
+**/target/
+**/uploads/
+
+# Tooling and operating system files
+.DS_Store
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,14 @@
+# Dependencies, builds, and local configuration
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+!.env.example
+
+# Tooling and operating system files
+*.log
+.vscode/
+.idea/
+.DS_Store
