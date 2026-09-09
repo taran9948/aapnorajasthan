@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Newspaper, Lock, Loader2, User as UserIcon } from "lucide-react";
+import { Lock, Loader2, User as UserIcon } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/auth";
 import { API_BASE_URL } from "@/lib/api";
@@ -61,8 +61,7 @@ export default function SetupAdmin() {
       <div className="absolute inset-0 bg-slate-900/80 backdrop-blur-[3px]" />
       <div className="relative z-10 w-full max-w-md">
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-orange-500 shadow-lg"><Newspaper className="h-8 w-8 text-white" /></div>
-          <h1 className="text-3xl font-bold tracking-tight text-white">APNO RAJASTHAN</h1>
+          <img src="/aapno-rajasthan-logo.png" alt="Aapno Rajasthan 24/7" className="mb-4 h-auto w-full max-w-[300px] object-contain drop-shadow-lg" />
           <p className="mt-2 text-sm font-medium text-slate-300">First-time Admin Setup · केवल एक बार</p>
         </div>
         <div className="rounded-2xl border border-white/20 bg-white/10 p-8 shadow-2xl backdrop-blur-xl">

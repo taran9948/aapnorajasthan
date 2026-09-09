@@ -18,7 +18,12 @@ import { AuditLog, Category, LiveTvSchedule, LiveTvSettings, Message, News, Noti
 for (const name of ["MONGODB_URI", "JWT_SECRET"]) if (!process.env[name]) throw new Error(name + " is required. Copy .env.example to .env and configure it.");
 const isProduction = process.env.NODE_ENV === "production";
 if (isProduction && !process.env.CLIENT_ORIGINS) throw new Error("CLIENT_ORIGINS is required in production.");
-const allowedOrigins = new Set((process.env.CLIENT_ORIGINS || "http://localhost:8081,http://localhost:8082").split(",").map((value) => value.trim()).filter(Boolean));
+// The Website dev server uses port 8080, while the Admin panel uses 8081.
+// Keep these local origins available even if an older .env file has not yet
+// been updated, so the public site can always read its local API during dev.
+const localDevelopmentOrigins = ["http://localhost:8080", "http://localhost:8081", "http://localhost:8082"];
+const configuredOrigins = (process.env.CLIENT_ORIGINS || "").split(",").map((value) => value.trim()).filter(Boolean);
+const allowedOrigins = new Set(isProduction ? configuredOrigins : [...localDevelopmentOrigins, ...configuredOrigins]);
 const COOKIE_NAME = "aapno_admin_session";
 const cookieOptions = (req, includeMaxAge = true) => ({
   httpOnly: true,

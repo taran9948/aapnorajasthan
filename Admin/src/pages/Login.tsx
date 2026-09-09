@@ -4,7 +4,7 @@ import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Newspaper, Lock, User as UserIcon, Loader2 } from "lucide-react";
+import { Lock, User as UserIcon, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { API_BASE_URL } from "@/lib/api";
@@ -73,10 +73,7 @@ export default function Login() {
 
       <div className="w-full max-w-md relative z-10">
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-orange-500 shadow-lg shadow-primary/20 border border-white/20">
-            <Newspaper className="h-8 w-8 text-white" />
-          </div>
-          <h1 className="text-3xl font-bold text-white tracking-tight drop-shadow-md">APNO RAJASTHAN</h1>
+          <img src="/aapno-rajasthan-logo.png" alt="Aapno Rajasthan 24/7" className="mb-4 h-auto w-full max-w-[300px] object-contain drop-shadow-lg" />
           <p className="mt-2 text-sm text-slate-300 font-medium tracking-wide">Admin Panel · व्यवस्थापक लॉगिन</p>
         </div>
         

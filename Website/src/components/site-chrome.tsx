@@ -64,14 +64,12 @@ export function SiteHeader() {
       </div>
 
       <div className="container mx-auto px-4 py-3 flex items-center gap-4">
-        <Link to="/" className="flex items-center gap-2 shrink-0">
-          <div className="bg-primary text-primary-foreground font-extrabold text-2xl px-3 py-1.5 rounded-md tracking-tight">
-            आपणो
-          </div>
-          <div className="font-extrabold text-2xl text-ink leading-none">
-            राजस्थान
-            <div className="text-[10px] font-normal text-muted-foreground tracking-widest mt-0.5">AAPNO RAJASTHAN</div>
-          </div>
+        <Link to="/" className="flex shrink-0 items-center" aria-label="Aapno Rajasthan home">
+          <img
+            src="/aapno-rajasthan-logo.png"
+            alt="Aapno Rajasthan 24/7"
+            className="h-11 w-auto max-w-[190px] object-contain sm:h-12 sm:max-w-[220px]"
+          />
         </Link>
 
         <form onSubmit={submit} className="flex-1 max-w-xl mx-auto hidden md:flex">

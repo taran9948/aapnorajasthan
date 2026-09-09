@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, Newspaper, FolderTree, Users, Video,
-  Tv, Mail, Bell, Settings, FileText, LogOut, ClipboardList, Newspaper as Logo
+  Tv, Mail, Bell, Settings, FileText, LogOut, ClipboardList
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/lib/auth";
@@ -45,17 +45,19 @@ export function AdminSidebar() {
   return (
     <Sidebar collapsible="icon" className="border-r border-sidebar-border">
       <SidebarHeader className="border-b border-sidebar-border bg-sidebar p-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg gradient-primary shadow-elegant">
-            <Logo className="h-5 w-5 text-primary-foreground" />
-          </div>
-          {!collapsed && (
-            <div className="flex flex-col leading-tight">
-              <span className="text-sm font-bold text-sidebar-foreground">APNO RAJASTHAN</span>
-              <span className="text-[10px] uppercase tracking-wider text-sidebar-foreground/60">Admin Panel</span>
-            </div>
-          )}
-        </div>
+        {collapsed ? (
+          <img
+            src="/aapno-rajasthan-favicon.png"
+            alt="Aapno Rajasthan"
+            className="h-10 w-10 rounded-lg object-contain"
+          />
+        ) : (
+          <img
+            src="/aapno-rajasthan-logo.png"
+            alt="Aapno Rajasthan 24/7"
+            className="h-12 w-auto max-w-[220px] object-contain"
+          />
+        )}
       </SidebarHeader>
 
       <SidebarContent className="bg-sidebar">
