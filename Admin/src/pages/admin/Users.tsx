@@ -66,7 +66,7 @@ export function UsersList() {
               <TableRow key={u.id}>
                 <TableCell><div className="flex items-center gap-2"><div className="flex h-8 w-8 items-center justify-center rounded-full gradient-primary text-xs font-bold text-primary-foreground">{u.name?.charAt(0).toUpperCase()}</div>{u.name}</div></TableCell>
                 <TableCell className="hidden md:table-cell text-muted-foreground">{u.email}</TableCell>
-                <TableCell><Badge className={u.role === "Admin" || u.role === "admin" ? "bg-primary text-primary-foreground" : "bg-info text-info-foreground"}>{u.role}</Badge></TableCell>
+                <TableCell><Badge className={u.role === "Admin" || u.role === "admin" || u.role === "Developer" || u.role === "developer" ? "bg-primary text-primary-foreground" : "bg-info text-info-foreground"}>{u.role}</Badge></TableCell>
                 <TableCell><Badge variant={u.status === "Active" ? "default" : "secondary"}>{u.status || "Active"}</Badge></TableCell>
                 <TableCell className="text-right">
                   <Button asChild size="icon" variant="ghost"><Link to={`/admin/users/${u.id}/edit`}><Pencil className="h-4 w-4" /></Link></Button>
@@ -149,7 +149,7 @@ export function UserForm({ mode }: { mode: "new" | "edit" }) {
         <div className="space-y-2"><Label>Role</Label>
           <Select value={role} onValueChange={setRole}>
             <SelectTrigger><SelectValue /></SelectTrigger>
-            <SelectContent><SelectItem value="Admin">Admin</SelectItem><SelectItem value="Editor">Editor</SelectItem></SelectContent>
+            <SelectContent><SelectItem value="Admin">Primary Admin</SelectItem><SelectItem value="Developer">Developer (Full Access)</SelectItem><SelectItem value="Editor">Editor</SelectItem></SelectContent>
           </Select>
         </div>
       </CardContent></Card>

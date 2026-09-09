@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Loader2 } from "lucide-react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, Navigate, Outlet } from "react-router-dom"; 
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -26,13 +27,15 @@ import Notifications from "./pages/admin/Notifications";
 import Settings from "./pages/admin/Settings";
 import Pages from "./pages/admin/Pages";
 import Search from "./pages/admin/Search"; 
+import AuditLog from "./pages/admin/AuditLog";
 
 import { API_BASE_URL } from "@/lib/api";
 
 const queryClient = new QueryClient();
 
 const ProtectedRoute = ({ allowedRoles }: { allowedRoles: string[] }) => {
-  const { user } = useAuth();
+  const { user, isCheckingSession } = useAuth();
+  if (isCheckingSession) return <div className="flex min-h-screen items-center justify-center bg-background"><Loader2 className="h-7 w-7 animate-spin text-primary" /></div>;
   
   if (!user) return <Navigate to="/login" replace />;
   
@@ -85,7 +88,7 @@ const App = () => {
               <Route path="/setup" element={<SetupAdmin />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
 
-              <Route path="/admin" element={<ProtectedRoute allowedRoles={["admin", "editor"]} />}>
+              <Route path="/admin" element={<ProtectedRoute allowedRoles={["admin", "developer", "editor"]} />}>
                 <Route element={<AdminLayout />}>
                   
                   {/* 🟢 ADMIN AUR EDITOR DONO KE LIYE */}
@@ -112,7 +115,7 @@ const App = () => {
                   <Route path="notifications" element={<Notifications />} />
 
                   {/* 🔴 SIRF ADMIN KE LIYE (Messages ko yahan daal diya) */}
-                  <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
+                  <Route element={<ProtectedRoute allowedRoles={["admin", "developer"]} />}>
                     <Route path="users" element={<UsersList />} />
                     <Route path="users/new" element={<UserForm mode="new" />} />
                     <Route path="users/:id/edit" element={<UserForm mode="edit" />} />
@@ -121,6 +124,7 @@ const App = () => {
                     <Route path="messages" element={<Messages />} /> 
                     <Route path="settings" element={<Settings />} />
                     <Route path="pages" element={<Pages />} />
+                    <Route path="activity" element={<AuditLog />} />
                   </Route>
 
                 </Route>

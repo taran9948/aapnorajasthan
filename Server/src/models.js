@@ -36,6 +36,29 @@ export const SetupState = mongoose.model("SetupState", new Schema({
   registeredAt: Date,
 }, apiOptions));
 
+// Only a bcrypt hash of the short-lived OTP is retained. MongoDB's TTL index
+// removes it automatically once it expires.
+export const PasswordResetOtp = mongoose.model("PasswordResetOtp", new Schema({
+  email: { type: String, required: true, lowercase: true, trim: true, index: true },
+  otpHash: { type: String, required: true },
+  attempts: { type: Number, default: 0 },
+  expiresAt: { type: Date, required: true, index: { expires: 0 } },
+  createdAt: { type: Date, default: Date.now },
+}, apiOptions));
+
+// Records sensitive administration events without ever recording passwords,
+// OTPs, or session tokens.
+export const AuditLog = mongoose.model("AuditLog", withNumericId({
+  actorId: Number,
+  actorEmail: String,
+  actorRole: String,
+  action: { type: String, required: true },
+  resource: { type: String, required: true },
+  resourceId: Number,
+  details: String,
+  createdAt: { type: Date, default: Date.now },
+}));
+
 // The legacy Spring project did not expose Reader endpoints, but its table can
 // still be migrated so no existing database structure is left behind.
 export const Reader = mongoose.model("Reader", withNumericId({

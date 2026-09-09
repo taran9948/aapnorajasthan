@@ -1,6 +1,7 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { API_BASE_URL } from "@/lib/api";
 
-type Role = "admin" | "editor" | "Admin" | "Editor";
+type Role = "admin" | "editor" | "developer" | "Admin" | "Editor" | "Developer";
 
 interface User { 
   name: string; 
@@ -11,6 +12,7 @@ interface User {
 
 interface AuthCtx {
   user: User | null;
+  isCheckingSession: boolean;
   login: (name: string, role: Role, email?: string, profilePic?: string) => void;
   logout: () => void;
   updateUser: (data: Partial<User>) => void; 
@@ -20,13 +22,38 @@ interface AuthCtx {
 const Ctx = createContext<AuthCtx | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  
-  // 👉 ASALI MAGIC YAHAN HAI: useEffect hata diya! 
-  // Ab page refresh hote hi React sabse pehle yahan se data aur photo uthayega bina kisi delay ke.
-  const [user, setUser] = useState<User | null>(() => {
-    const raw = localStorage.getItem("ar_admin_user");
-    return raw ? JSON.parse(raw) : null;
-  });
+  const [user, setUser] = useState<User | null>(null);
+  const [isCheckingSession, setIsCheckingSession] = useState(true);
+
+  const clearLocalSession = () => {
+    setUser(null);
+    localStorage.removeItem("ar_admin_user");
+    localStorage.removeItem("userRole");
+    localStorage.removeItem("userName");
+  };
+
+  useEffect(() => {
+    let active = true;
+    const restoreSession = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/auth/session`, { credentials: "include" });
+        if (!response.ok) throw new Error("No active session");
+        const { user: sessionUser } = await response.json();
+        if (!active) return;
+        const safeUser: User = { name: sessionUser.name, role: sessionUser.role, email: sessionUser.email, profilePic: sessionUser.profilePic };
+        setUser(safeUser);
+        localStorage.setItem("ar_admin_user", JSON.stringify(safeUser));
+      } catch {
+        if (active) clearLocalSession();
+      } finally {
+        if (active) setIsCheckingSession(false);
+      }
+    };
+    const handleExpired = () => clearLocalSession();
+    window.addEventListener("aapno:session-expired", handleExpired);
+    void restoreSession();
+    return () => { active = false; window.removeEventListener("aapno:session-expired", handleExpired); };
+  }, []);
 
   const login = (name: string, role: Role, email?: string, profilePic?: string) => {
     const u: User = { name, role, email, profilePic };
@@ -35,12 +62,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const logout = () => { 
-    void fetch(import.meta.env.VITE_API_BASE_URL + "/api/auth/logout", { method: "POST", credentials: "include" });
-    setUser(null); 
-    localStorage.removeItem("ar_admin_user"); 
-    // 👉 Logout karne par baaki bacha hua data bhi saaf taaki koi bug na aaye
-    localStorage.removeItem("userRole");
-    localStorage.removeItem("userName");
+    void fetch(`${API_BASE_URL}/api/auth/logout`, { method: "POST", credentials: "include" });
+    clearLocalSession();
   };
 
   const updateUser = (data: Partial<User>) => {
@@ -57,7 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   // 👉 setRole ko Provider ki value me pass kar diya
-  return <Ctx.Provider value={{ user, login, logout, updateUser, setRole }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ user, isCheckingSession, login, logout, updateUser, setRole }}>{children}</Ctx.Provider>;
 }
 
 export const useAuth = () => {

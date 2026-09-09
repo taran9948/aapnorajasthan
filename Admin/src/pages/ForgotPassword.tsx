@@ -27,13 +27,13 @@ export default function ForgotPassword() {
         body: JSON.stringify({ email }),
       });
       if (res.ok) {
-        toast.success("OTP आपकी ईमेल पर भेज दिया गया है!");
+        toast.success("A 6-digit OTP has been sent to your email address.");
         setStep(2);
       } else {
-        toast.error("ईमेल नहीं मिला! कृपया सही ईमेल दर्ज करें।");
+        toast.error("Unable to send the OTP. Please try again later.");
       }
     } catch (err) {
-      toast.error("सर्वर एरर!");
+      toast.error("Unable to connect to the server.");
     } finally {
       setLoading(false);
     }
@@ -50,13 +50,13 @@ export default function ForgotPassword() {
         body: JSON.stringify({ email, otp, newPassword }),
       });
       if (res.ok) {
-        toast.success("पासवर्ड सफलतापूर्वक बदल गया! अब आप लॉगिन कर सकते हैं।");
+        toast.success("Password changed successfully. You can now log in.");
         navigate("/login");
       } else {
-        toast.error("गलत OTP!");
+        toast.error("Invalid or expired OTP. Password must be at least 12 characters.");
       }
     } catch (err) {
-      toast.error("सर्वर एरर!");
+      toast.error("Unable to connect to the server.");
     } finally {
       setLoading(false);
     }
@@ -78,7 +78,7 @@ export default function ForgotPassword() {
         <div className="rounded-2xl border border-white/20 bg-white/10 p-8 shadow-2xl backdrop-blur-xl">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-white drop-shadow-md">Forgot Password</h1>
-            <p className="text-sm text-slate-300 mt-2 font-medium">पासवर्ड भूल गए? कोई बात नहीं!</p>
+            <p className="text-sm text-slate-300 mt-2 font-medium">We will send a verification OTP to your registered email address.</p>
           </div>
           
           <div>
@@ -105,16 +105,16 @@ export default function ForgotPassword() {
             ) : (
               <form onSubmit={resetPassword} className="space-y-5">
                 <div className="space-y-2">
-                  <Label className="text-white font-semibold">Enter 4-Digit OTP</Label>
+                  <Label className="text-white font-semibold">Enter 6-Digit OTP</Label>
                   <div className="relative">
                     <KeyRound className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-300" />
                     <Input 
                       type="text" 
-                      maxLength={4} 
+                      maxLength={6} 
                       value={otp} 
                       onChange={(e) => setOtp(e.target.value)} 
                       className="pl-10 h-12 bg-black/30 border-white/20 text-white placeholder:text-slate-400 focus-visible:ring-primary focus-visible:border-primary tracking-[0.5em] text-center transition-all" 
-                      placeholder="••••" 
+                      placeholder="••••••" 
                     />
                   </div>
                 </div>
@@ -127,7 +127,7 @@ export default function ForgotPassword() {
                       value={newPassword} 
                       onChange={(e) => setNewPassword(e.target.value)} 
                       className="pl-10 h-12 bg-black/30 border-white/20 text-white placeholder:text-slate-400 focus-visible:ring-primary focus-visible:border-primary transition-all" 
-                      placeholder="••••••••" 
+                      placeholder="Minimum 12 characters" 
                     />
                   </div>
                 </div>

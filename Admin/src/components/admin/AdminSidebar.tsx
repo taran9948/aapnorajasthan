@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, Newspaper, FolderTree, Users, Video,
-  Tv, Mail, Bell, Settings, FileText, LogOut, Newspaper as Logo
+  Tv, Mail, Bell, Settings, FileText, LogOut, ClipboardList, Newspaper as Logo
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/lib/auth";
@@ -12,20 +12,21 @@ import {
 import { Button } from "@/components/ui/button";
 
 const main = [
-  { title: "Dashboard", url: "/admin", icon: LayoutDashboard, end: true, roles: ["admin", "editor"] },
-  { title: "Articles", url: "/admin/articles", icon: Newspaper, roles: ["admin", "editor"] },
-  { title: "Categories", url: "/admin/categories", icon: FolderTree, roles: ["admin", "editor"] },
-  { title: "Videos", url: "/admin/videos", icon: Video, roles: ["admin", "editor"] },
+  { title: "Dashboard", url: "/admin", icon: LayoutDashboard, end: true, roles: ["admin", "developer", "editor"] },
+  { title: "Articles", url: "/admin/articles", icon: Newspaper, roles: ["admin", "developer", "editor"] },
+  { title: "Categories", url: "/admin/categories", icon: FolderTree, roles: ["admin", "developer", "editor"] },
+  { title: "Videos", url: "/admin/videos", icon: Video, roles: ["admin", "developer", "editor"] },
   // 👉 FIX: Yahan se "editor" hata diya, ab sirf admin ko dikhega
-  { title: "Messages", url: "/admin/messages", icon: Mail, roles: ["admin"] },
-  { title: "Users", url: "/admin/users", icon: Users, roles: ["admin"] },
-  { title: "Live TV", url: "/admin/live-tv", icon: Tv, roles: ["admin"] },
-  { title: "Notifications", url: "/admin/notifications", icon: Bell, roles: ["admin", "editor"] }, 
+  { title: "Messages", url: "/admin/messages", icon: Mail, roles: ["admin", "developer"] },
+  { title: "Users", url: "/admin/users", icon: Users, roles: ["admin", "developer"] },
+  { title: "Live TV", url: "/admin/live-tv", icon: Tv, roles: ["admin", "developer"] },
+  { title: "Notifications", url: "/admin/notifications", icon: Bell, roles: ["admin", "developer", "editor"] }, 
 ];
 
 const settings = [
-  { title: "Settings", url: "/admin/settings", icon: Settings, roles: ["admin"] },
-  { title: "Pages", url: "/admin/pages", icon: FileText, roles: ["admin"] },
+  { title: "Settings", url: "/admin/settings", icon: Settings, roles: ["admin", "developer"] },
+  { title: "Pages", url: "/admin/pages", icon: FileText, roles: ["admin", "developer"] },
+  { title: "Activity Log", url: "/admin/activity", icon: ClipboardList, roles: ["admin", "developer"] },
 ];
 
 export function AdminSidebar() {
