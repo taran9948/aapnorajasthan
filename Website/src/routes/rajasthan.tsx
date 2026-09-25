@@ -69,7 +69,7 @@ function RajasthanPage() {
           }));
           
           // सिर्फ राजस्थान की न्यूज़ अलग कर ली
-          const rajNews = formatted.filter(n => n.category === "rajasthan" || n.category === "राजस्थान").reverse();
+          const rajNews = formatted.filter(n => n.category === "rajasthan" || n.category === "राजस्थान");
           setAllNews(rajNews);
         }
       })

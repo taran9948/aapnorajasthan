@@ -54,7 +54,7 @@ function SearchPage() {
             tags: [n.category || "News"],
             views: Math.floor(Math.random() * 1000) // Dummy views if needed
           }));
-          setAllArticles(formatted.reverse());
+          setAllArticles(formatted);
         }
       })
       .catch((err) => console.error("Search fetch error:", err))

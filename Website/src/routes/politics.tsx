@@ -51,7 +51,7 @@ function PoliticsPage() {
         const filteredList = formattedNews.filter((n: any) => 
           n.category === "politics" || n.category === "rajniti" || n.category === "राजनीति"
         );
-        setList(filteredList.reverse());
+        setList(filteredList);
       })
       .catch(err => {
         console.error("Fetch fail:", err);

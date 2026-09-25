@@ -34,13 +34,15 @@ function HomePage() {
           publishedAt: n.createdAt || new Date().toISOString(), 
           tags: [n.category || "News"]
         }));
-        setNews(formattedNews.reverse());
+        // The API is already sorted newest-first. Do not reverse it here,
+        // otherwise the oldest article is shown as the latest one.
+        setNews(formattedNews);
         const formattedVideos = videoData.map((v: any) => ({
           ...v,
           thumbnail: v.thumb || "https://picsum.photos/400/225",
           duration: "New"
         }));
-        setVideos(formattedVideos.reverse());
+        setVideos(formattedVideos);
       })
       .catch(err => console.error("Homepage data load failed:", err))
       .finally(() => setLoading(false));
@@ -52,7 +54,8 @@ function HomePage() {
   }
 
   const top = news.slice(0, 3);
-  const latest = news.slice(3, 11);
+  // "Taaza Khabrein" must begin with the most recently published article.
+  const latest = news.slice(0, 8);
   const rajasthan = news.filter(n => n.category === "rajasthan").slice(0, 4);
   const sports = news.filter(n => n.category === "sports").slice(0, 4);
   const entertainment = news.filter(n => n.category === "entertainment").slice(0, 4);

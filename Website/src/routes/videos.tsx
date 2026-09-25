@@ -60,7 +60,7 @@ function VideosPage() {
           };
         });
         
-        setVideos(formattedVideos.reverse());
+        setVideos(formattedVideos);
       })
       .catch((err) => {
         console.error("Video load error:", err);

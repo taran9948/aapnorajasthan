@@ -49,7 +49,7 @@ function TechnologyPage() {
         const filteredList = formattedNews.filter((n: any) => 
           n.category === "technology" || n.category === "टेक्नोलॉजी" || n.category === "tech"
         );
-        setList(filteredList.reverse());
+        setList(filteredList);
       })
       .catch(err => {
         console.error("Fetch fail:", err);

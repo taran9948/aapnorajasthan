@@ -53,7 +53,7 @@ export function CategoryPage({ category, layout, kicker, subtitle, extras }: Pro
         }));
 
         const filteredList = formattedNews.filter((n: any) => n.category === String(category).toLowerCase());
-        setList(filteredList.reverse() as any);
+        setList(filteredList as any);
       })
       .catch(err => {
         console.error("Category fetch fail:", err);
