@@ -4,16 +4,15 @@ import { useState, useEffect } from "react";
 import { Loader2 } from "lucide-react";
 
 import { API_BASE_URL } from "@/lib/api";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({
-    meta: [
-      { title: "नियम व शर्तें — अपनो राजस्थान" },
-      { name: "description", content: "अपनो राजस्थान वेबसाइट की उपयोग की शर्तें।" },
-      { property: "og:title", content: "नियम व शर्तें — अपनो राजस्थान" },
-      { property: "og:description", content: "वेबसाइट के उपयोग की पूर्ण शर्तें।" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "नियम व शर्तें — अपनो राजस्थान",
+      description: "अपनो राजस्थान वेबसाइट के उपयोग की पूर्ण शर्तें और नियम।",
+      path: "/terms",
+    }),
   component: TermsPage,
 });
 
@@ -21,7 +20,6 @@ function TermsPage() {
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(true);
 
-  // 👉 Admin panel ka data database se la rahe hain
   useEffect(() => {
     fetch(`${API_BASE_URL}/api/pages/current`)
       .then(res => res.json())
@@ -44,7 +42,6 @@ function TermsPage() {
             <div className="flex justify-center p-10"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>
           ) : (
             <div className="whitespace-pre-wrap text-lg leading-relaxed text-foreground/90">
-              {/* 👉 Yahan dynamic text dikhega */}
               {content || "अभी कोई जानकारी नहीं डाली गई है। एडमिन पैनल से जानकारी अपडेट करें।"}
             </div>
           )}

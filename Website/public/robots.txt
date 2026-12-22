@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /search
+Disallow: /dashboard
+
+Sitemap: https://aapnorajasthannews.com/sitemap.xml

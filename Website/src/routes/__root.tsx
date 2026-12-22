@@ -2,6 +2,13 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts, useRouterState } f
 
 import appCss from "../styles.css?url";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
+import {
+  SITE_LOGO_URL,
+  SITE_NAME,
+  jsonLdScript,
+  organizationSchema,
+  websiteSchema,
+} from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -37,12 +44,27 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "अपनो राजस्थान — हिंदी न्यूज़ | राजस्थान, देश, दुनिया" },
-      { name: "description", content: "अपनो राजस्थान — राजस्थान, राष्ट्रीय, अंतरराष्ट्रीय, खेल, मनोरंजन, टेक्नोलॉजी और नौकरी की ताज़ा हिंदी ख़बरें।" },
+      {
+        name: "description",
+        content:
+          "अपनो राजस्थान — राजस्थान, राष्ट्रीय, अंतरराष्ट्रीय, खेल, मनोरंजन, टेक्नोलॉजी और नौकरी की ताज़ा हिंदी ख़बरें।",
+      },
+      {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
       { name: "author", content: "Apno Rajasthan" },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: "hi_IN" },
       { property: "og:title", content: "अपनो राजस्थान — हिंदी न्यूज़" },
       { property: "og:description", content: "राजस्थान, देश और दुनिया की ताज़ा हिंदी ख़बरें।" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: SITE_LOGO_URL },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:site", content: "@apnorajdigi_2" },
+      { name: "twitter:title", content: "अपनो राजस्थान — हिंदी न्यूज़" },
+      { name: "twitter:description", content: "राजस्थान, देश और दुनिया की ताज़ा हिंदी ख़बरें।" },
+      { name: "twitter:image", content: SITE_LOGO_URL },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -50,8 +72,12 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: "/aapno-rajasthan-favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap",
+      },
     ],
+    scripts: [jsonLdScript(organizationSchema), jsonLdScript(websiteSchema)],
   }),
   shellComponent: RootShell,
   component: RootComponent,

@@ -60,9 +60,9 @@ export function ArticleListItem({ a }: { a: Article }) {
           {CATEGORY_LABELS[a.category as keyof typeof CATEGORY_LABELS] || "न्यूज़"}
         </Link>
         <Link to="/article/$slug" params={{ slug: a.slug }}>
-          <h4 className="font-semibold text-sm md:text-base leading-snug line-clamp-2 group-hover:text-primary transition-colors mt-1">
+          <h3 className="font-semibold text-sm md:text-base leading-snug line-clamp-2 group-hover:text-primary transition-colors mt-1">
             {a.title}
-          </h4>
+          </h3>
         </Link>
         <ArticleMeta a={a} compact />
       </div>

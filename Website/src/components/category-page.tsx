@@ -40,7 +40,6 @@ export function CategoryPage({ category, layout, kicker, subtitle, extras }: Pro
         }
 
         const formattedNews = data.map((n: any) => ({
-          // 👉 MAGIC FIX: ID ki jagah ab Slug (English URL) use hoga
           slug: n.urlSlug && n.urlSlug.trim() !== "" ? n.urlSlug : n.id.toString(),
           title: n.title,
           excerpt: n.content ? n.content.replace(/<[^>]+>/g, '').substring(0, 120) + "..." : "",
@@ -57,13 +56,18 @@ export function CategoryPage({ category, layout, kicker, subtitle, extras }: Pro
       })
       .catch(err => {
         console.error("Category fetch fail:", err);
-        setList([]); 
+        setList([]);
       })
       .finally(() => setLoading(false));
   }, [category]);
 
   if (loading) {
-    return <div className="min-h-[60vh] flex items-center justify-center bg-surface"><Loader2 className="w-12 h-12 animate-spin text-primary" /></div>;
+    return (
+      <div className="bg-surface min-h-[60vh]">
+        <PageHero kicker={kicker ?? "श्रेणी"} title={CATEGORY_LABELS[category]} subtitle={subtitle} />
+        <div className="min-h-[30vh] flex items-center justify-center"><Loader2 className="w-12 h-12 animate-spin text-primary" /></div>
+      </div>
+    );
   }
 
   if (list.length === 0) {
@@ -87,6 +91,7 @@ export function CategoryPage({ category, layout, kicker, subtitle, extras }: Pro
       {extras}
       <div className="container mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
+          <h2 className="sr-only">{CATEGORY_LABELS[category]} की ताज़ा ख़बरें</h2>
           {layout === "lead" && <LeadLayout lead={lead} rest={rest} />}
           {layout === "magazine" && <MagazineLayout list={list} />}
           {layout === "grid" && <GridLayout list={list} />}
@@ -111,7 +116,7 @@ function DynamicTrending({ items, title }: { items: Article[], title: string }) 
     <aside className="bg-card border border-border rounded-lg overflow-hidden">
       <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
         <div className="w-2 h-2 rounded-full bg-destructive animate-pulse" />
-        <h3 className="font-bold text-lg">{title}</h3>
+        <h2 className="font-bold text-lg">{title}</h2>
       </div>
       <ul className="divide-y divide-border">
         {items.map((a, i) => (

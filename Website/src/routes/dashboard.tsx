@@ -3,14 +3,16 @@ import { useState } from "react";
 import { getLatest, getTrending } from "@/data/news";
 import { ArticleListItem } from "@/components/news-ui";
 import { User, Bookmark, History, Settings, LogOut, Bell } from "lucide-react";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/dashboard")({
-  head: () => ({
-    meta: [
-      { title: "मेरा डैशबोर्ड — अपनो राजस्थान" },
-      { name: "description", content: "सहेजे गए लेख, इतिहास और प्रोफ़ाइल प्रबंधन।" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "मेरा डैशबोर्ड — अपनो राजस्थान",
+      description: "सहेजे गए लेख, इतिहास और प्रोफ़ाइल प्रबंधन।",
+      path: "/dashboard",
+      robots: "noindex, nofollow",
+    }),
   component: DashboardPage,
 });
 

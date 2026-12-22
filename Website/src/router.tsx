@@ -60,6 +60,15 @@ export const getRouter = () => {
     context: {},
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
+    trailingSlash: "never",
+    rewrite: {
+      input: ({ url }) => {
+        if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
+          url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+        }
+        return url;
+      },
+    },
     defaultErrorComponent: DefaultErrorComponent,
   });
 

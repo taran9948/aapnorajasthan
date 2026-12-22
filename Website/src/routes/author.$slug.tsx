@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getAuthor, getArticlesByAuthor } from "@/data/news";
 import { ArticleListItem, AdSlot } from "@/components/news-ui";
 import { Twitter, Mail } from "lucide-react";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/author/$slug")({
   loader: ({ params }) => {
@@ -11,15 +12,20 @@ export const Route = createFileRoute("/author/$slug")({
   },
   head: ({ loaderData }) => {
     const a = loaderData?.author;
-    return {
-      meta: [
-        { title: `${a?.name ?? "लेखक"} — अपनो राजस्थान` },
-        { name: "description", content: a?.bio ?? "लेखक प्रोफ़ाइल" },
-        { property: "og:title", content: `${a?.name} — अपनो राजस्थान` },
-        { property: "og:description", content: a?.bio ?? "" },
-        { property: "og:image", content: a?.avatar },
-      ],
-    };
+    if (!a) {
+      return {
+        meta: [
+          { title: "लेखक नहीं मिले — अपनो राजस्थान" },
+          { name: "robots", content: "noindex, nofollow" },
+        ],
+      };
+    }
+    return buildPageHead({
+      title: `${a.name} — अपनो राजस्थान`,
+      description: a.bio || "लेखक प्रोफ़ाइल",
+      path: `/author/${a.slug}`,
+      image: a.avatar,
+    });
   },
   notFoundComponent: () => (
     <div className="container mx-auto px-4 py-20 text-center">

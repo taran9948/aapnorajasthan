@@ -4,8 +4,15 @@ import { MapPin, Phone, Mail, Clock, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { API_BASE_URL } from "@/lib/api";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
+  head: () =>
+    buildPageHead({
+      title: "संपर्क करें — अपनो राजस्थान",
+      description: "अपनो राजस्थान से जुड़ें — आपकी राय, सुझाव और ख़बरें भेजने के लिए संपर्क करें।",
+      path: "/contact",
+    }),
   component: ContactPage,
 });
 
@@ -22,7 +29,6 @@ function ContactPage() {
 
     setLoading(true);
     try {
-      // 👉 BADAAL: URL ko update kar diya hai backend ke hisaab se
       const res = await fetch(`${API_BASE_URL}/api/messages/add`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -31,11 +37,11 @@ function ContactPage() {
 
       if (res.ok) {
         toast.success("आपका संदेश सफलतापूर्वक भेज दिया गया है!");
-        setFormData({ name: "", email: "", subject: "", message: "" }); 
+        setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
         toast.error("संदेश भेजने में समस्या आई।");
       }
-    } catch (error) {
+    } catch {
       toast.error("सर्वर से जुड़ नहीं पाए!");
     } finally {
       setLoading(false);

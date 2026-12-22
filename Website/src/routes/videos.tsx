@@ -1,25 +1,23 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
-import { CATEGORY_LABELS, CATEGORY_PATH } from "@/data/news";
+import { CATEGORY_LABELS } from "@/data/news";
 import { PageHero } from "@/components/news-ui";
-import { Play, X, Loader2, Facebook, Twitter, Linkedin, Link2 } from "lucide-react";
-import { toast } from "sonner"; 
+import { Play, X, Loader2, Facebook, Twitter, Link2 } from "lucide-react";
+import { toast } from "sonner";
 
 import { API_BASE_URL } from "@/lib/api";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/videos")({
-  head: () => ({
-    meta: [
-      { title: "वीडियो — अपनो राजस्थान" },
-      { name: "description", content: "ताज़ा हिंदी न्यूज़ वीडियो, हाइलाइट्स और विशेष रिपोर्ट।" },
-      { property: "og:title", content: "वीडियो — अपनो राजस्थान" },
-      { property: "og:description", content: "देखिए हर बड़ी ख़बर वीडियो में।" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "वीडियो — अपनो राजस्थान",
+      description: "ताज़ा हिंदी न्यूज़ वीडियो, हाइलाइट्स और विशेष रिपोर्ट।",
+      path: "/videos",
+    }),
   component: VideosPage,
 });
 
-// 👉 FIX: Ye naya aur powerful function hai jo har tarah ke YouTube link padh lega
 function getYouTubeId(url: string) {
   if (!url) return null;
   const regExp = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
@@ -45,21 +43,20 @@ function VideosPage() {
         }
 
         const formattedVideos = data.map((v: any) => {
-          // 👉 MAGIC FIX YAHAN HAI: Backend se link 'v.url' ke naam se aa raha hai
           const realUrl = v.url || "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
           const videoId = getYouTubeId(realUrl) || 'dQw4w9WgXcQ';
 
           return {
             id: v.id.toString(),
             title: v.title,
-            videoUrl: realUrl, 
+            videoUrl: realUrl,
             thumbnail: v.thumb || `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`,
             category: v.category ? v.category.trim().toLowerCase() : "rajasthan",
             duration: "New",
-            videoId: videoId // Iframe ke liye asali ID save kar li
+            videoId: videoId
           };
         });
-        
+
         setVideos(formattedVideos);
       })
       .catch((err) => {
@@ -79,8 +76,11 @@ function VideosPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center bg-surface">
-        <Loader2 className="w-12 h-12 animate-spin text-primary" />
+      <div className="bg-surface min-h-[60vh]">
+        <PageHero kicker="वीडियो" title="ताज़ा वीडियो" subtitle="हर बड़ी ख़बर — वीडियो में।" />
+        <div className="min-h-[30vh] flex items-center justify-center">
+          <Loader2 className="w-12 h-12 animate-spin text-primary" />
+        </div>
       </div>
     );
   }
@@ -89,9 +89,10 @@ function VideosPage() {
     <div className="bg-surface min-h-[60vh]">
       <PageHero kicker="वीडियो" title="ताज़ा वीडियो" subtitle="हर बड़ी ख़बर — वीडियो में।" />
       <div className="container mx-auto px-4 py-8">
+        <h2 className="sr-only">सभी वीडियो ख़बरें</h2>
         {videos.length === 0 ? (
           <div className="text-center py-20 text-muted-foreground">
-            <h2 className="text-2xl font-bold mb-2">कोई वीडियो नहीं मिला</h2>
+            <h3 className="text-2xl font-bold mb-2">कोई वीडियो नहीं मिला</h3>
             <p>अभी तक कोई वीडियो अपलोड नहीं किया गया है।</p>
           </div>
         ) : (
@@ -122,40 +123,39 @@ function VideosPage() {
       {cur && (
         <div className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 overflow-y-auto" onClick={() => setActive(null)}>
           <div className="relative w-full max-w-5xl bg-ink rounded-xl overflow-hidden shadow-2xl my-auto" onClick={(e) => e.stopPropagation()}>
-            
+
             <button onClick={() => setActive(null)} className="absolute top-4 right-4 z-10 bg-black/50 p-2 rounded-full text-white hover:bg-primary transition-colors" aria-label="बंद करें">
               <X size={24} />
             </button>
-            
-            {/* 👉 FIX: Ab Iframe mein asali videoId jayegi jo humne upar nikali hai */}
+
             <div className="aspect-video bg-black relative">
-              <iframe 
-                src={`https://www.youtube.com/embed/${cur.videoId}?autoplay=1&rel=0`} 
+              <iframe
+                src={`https://www.youtube.com/embed/${cur.videoId}?autoplay=1&rel=0`}
                 title={cur.title}
                 className="w-full h-full absolute inset-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               ></iframe>
             </div>
-            
+
             <div className="p-6 bg-card text-foreground">
               <h2 className="text-2xl font-bold leading-snug">{cur.title}</h2>
-              
+
               <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-b border-border py-4">
                 <span className="text-sm font-semibold text-muted-foreground mr-1">शेयर करें:</span>
-                
-                <a href={`https://api.whatsapp.com/send?text=${encodeURIComponent(cur.title)} - ${cur.videoUrl}`} target="_blank" rel="noreferrer" className="w-9 h-9 flex items-center justify-center rounded-full bg-[#25D366] text-white hover:opacity-80 transition-opacity shadow-sm" title="WhatsApp">
+
+                <a href={`https://api.whatsapp.com/send?text=${encodeURIComponent(cur.title)} - ${cur.videoUrl}`} target="_blank" rel="noopener noreferrer" className="w-9 h-9 flex items-center justify-center rounded-full bg-[#25D366] text-white hover:opacity-80 transition-opacity shadow-sm" title="WhatsApp">
                   <span className="font-bold text-sm">W</span>
                 </a>
 
-                <a href={`https://www.facebook.com/sharer/sharer.php?u=${cur.videoUrl}`} target="_blank" rel="noreferrer" className="w-9 h-9 flex items-center justify-center rounded-full bg-[#1877F2] text-white hover:opacity-80 transition-opacity shadow-sm" title="Facebook">
+                <a href={`https://www.facebook.com/sharer/sharer.php?u=${cur.videoUrl}`} target="_blank" rel="noopener noreferrer" className="w-9 h-9 flex items-center justify-center rounded-full bg-[#1877F2] text-white hover:opacity-80 transition-opacity shadow-sm" title="Facebook">
                   <Facebook size={16} />
                 </a>
-                
-                <a href={`https://twitter.com/intent/tweet?url=${cur.videoUrl}&text=${encodeURIComponent(cur.title)}`} target="_blank" rel="noreferrer" className="w-9 h-9 flex items-center justify-center rounded-full bg-black text-white hover:opacity-80 transition-opacity shadow-sm" title="X (Twitter)">
+
+                <a href={`https://twitter.com/intent/tweet?url=${cur.videoUrl}&text=${encodeURIComponent(cur.title)}`} target="_blank" rel="noopener noreferrer" className="w-9 h-9 flex items-center justify-center rounded-full bg-black text-white hover:opacity-80 transition-opacity shadow-sm" title="X (Twitter)">
                   <Twitter size={14} />
                 </a>
-                
+
                 <button onClick={() => copyToClipboard(cur.videoUrl)} className="w-9 h-9 flex items-center justify-center rounded-full bg-muted text-foreground hover:bg-primary hover:text-primary-foreground transition-colors shadow-sm ml-auto" title="लिंक कॉपी">
                   <Link2 size={16} />
                 </button>

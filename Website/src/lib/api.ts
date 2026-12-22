@@ -1,4 +1,4 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://api.aapnorajasthannews.com";
 
 export { API_BASE_URL };
 export const apiFetch = (endpoint: string, options?: RequestInit) =>

@@ -1,12 +1,27 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
-import { 
-  Search, Menu, X, Tv, Facebook, Twitter, Youtube, Instagram, User, 
-  Home, Landmark, MapPin, Flag, Globe, Trophy, Film, Cpu, Briefcase, Video 
+import {
+  Search, Menu, X, Tv, Facebook, Youtube, Instagram,
+  Home, Landmark, MapPin, Flag, Globe, Trophy, Film, Cpu, Briefcase, Video
 } from "lucide-react";
 import { CATEGORY_LABELS, CATEGORY_PATH } from "@/data/news";
 
 import { getCachedJson } from "@/lib/api";
+import { SOCIAL_LINKS } from "@/lib/seo";
+
+function XIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
 
 const NAV: { label: string; to: string; icon: any }[] = [
   { label: "होम", to: "/", icon: Home },
@@ -48,16 +63,16 @@ export function SiteHeader() {
       <div className="bg-ink text-primary-foreground text-xs">
         <div className="container mx-auto flex items-center justify-between px-4 py-1.5">
           <span className="hidden sm:inline opacity-80">{today}</span>
-          <div className="flex items-center gap-3">
+          <div className="flex w-full sm:w-auto items-center gap-3">
             <Link to="/about" className="hover:text-primary transition-colors">हमारे बारे में</Link>
             <span className="opacity-30">|</span>
             <Link to="/contact" className="hover:text-primary transition-colors">संपर्क</Link>
-            
-            <div className="hidden md:flex items-center gap-2.5 ml-2 pl-3 border-l border-white/20">
-              <a href="https://www.facebook.com/Apnorajasthan01/?rdid=QjEEc3IwYdwkXZSm" target="_blank" rel="noreferrer" aria-label="Facebook" className="hover:text-primary transition-colors"><Facebook size={14} /></a>
-              <a href="https://x.com/AapnoRajasthaan" target="_blank" rel="noreferrer" aria-label="Twitter" className="hover:text-primary transition-colors"><Twitter size={14} /></a>
-              <a href="https://www.youtube.com/channel/UCBp889JG9RoSxfbiM5a8GoA" target="_blank" rel="noreferrer" aria-label="YouTube" className="hover:text-primary transition-colors"><Youtube size={14} /></a>
-              <a href="https://www.instagram.com/aapno.rajasthan12/" target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-primary transition-colors"><Instagram size={14} /></a>
+
+            <div className="flex items-center gap-2.5 ml-auto sm:ml-2 pl-3 border-l border-white/20">
+              <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-primary transition-colors"><Facebook size={14} /></a>
+              <a href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" className="hover:text-primary transition-colors"><XIcon size={13} /></a>
+              <a href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="hover:text-primary transition-colors"><Youtube size={15} /></a>
+              <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-primary transition-colors"><Instagram size={14} /></a>
             </div>
           </div>
         </div>
@@ -144,7 +159,7 @@ export function SiteHeader() {
               <Search size={18} />
             </button>
           </form>
-          
+
           <div className="flex flex-col max-h-[60vh] overflow-y-auto">
             {NAV.map((item) => {
               return (
@@ -159,6 +174,16 @@ export function SiteHeader() {
                 </Link>
               );
             })}
+          </div>
+
+          <div className="flex items-center justify-between px-4 py-3 bg-muted/40 border-t border-border">
+            <span className="text-xs font-semibold text-muted-foreground">हमसे जुड़ें</span>
+            <div className="flex items-center gap-4 text-ink">
+              <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-primary transition-colors"><Facebook size={18} /></a>
+              <a href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" className="hover:text-primary transition-colors"><XIcon size={17} /></a>
+              <a href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="hover:text-primary transition-colors"><Youtube size={19} /></a>
+              <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-primary transition-colors"><Instagram size={18} /></a>
+            </div>
           </div>
         </div>
       )}
@@ -175,26 +200,25 @@ function BreakingTicker() {
     getCachedJson<any[]>("/api/news/all")
       .then(data => {
         if (Array.isArray(data) && data.length > 0) {
-          const now = new Date(); 
-          
+          const now = new Date();
+
           const validBreakingNews = data.filter((n: any) => {
             if (n.status !== "Published") return false;
-            
+
             if (n.publishType === "schedule" && n.scheduleTime) {
               const scheduledDate = new Date(n.scheduleTime);
               if (scheduledDate > now) {
-                return false; 
+                return false;
               }
             }
-            
+
             return n.isBreaking === true || n.isBreaking === "true" || n.isBreaking === 1;
           });
-          
+
           if (validBreakingNews.length > 0) {
             const latestItems = validBreakingNews.slice(0, 5).map((n: any) => ({
               title: n.title,
-              // 👉 YAHAN WAPAS SLUG SET KIYA HAI (Agar slug khali ho, tabhi ID jayegi)
-              slug: n.urlSlug && n.urlSlug.trim() !== "" ? n.urlSlug : n.id.toString() 
+              slug: n.urlSlug && n.urlSlug.trim() !== "" ? n.urlSlug : n.id.toString()
             }));
             setItems(latestItems);
           } else {
@@ -245,16 +269,16 @@ export function SiteFooter() {
           <p className="text-sm opacity-75 leading-relaxed pr-4">
             राजस्थान, देश और दुनिया की हर बड़ी ख़बर — सबसे पहले, सबसे सटीक। अपनो राजस्थान के साथ जुड़े रहिए।
           </p>
-          <div className="flex gap-4 mt-6">
-            <a href="https://www.facebook.com/Apnorajasthan01/?rdid=QjEEc3IwYdwkXZSm" target="_blank" rel="noreferrer" aria-label="Facebook" className="hover:text-primary transition-colors hover:-translate-y-1 transform duration-200"><Facebook size={20} /></a>
-            <a href="https://x.com/AapnoRajasthaan" target="_blank" rel="noreferrer" aria-label="Twitter" className="hover:text-primary transition-colors hover:-translate-y-1 transform duration-200"><Twitter size={20} /></a>
-            <a href="https://www.youtube.com/channel/UCBp889JG9RoSxfbiM5a8GoA" target="_blank" rel="noreferrer" aria-label="YouTube" className="hover:text-primary transition-colors hover:-translate-y-1 transform duration-200"><Youtube size={20} /></a>
-            <a href="https://www.instagram.com/aapno.rajasthan12/" target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-primary transition-colors hover:-translate-y-1 transform duration-200"><Instagram size={20} /></a>
+          <div className="flex gap-4 mt-6 items-center">
+            <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-primary transition-colors hover:-translate-y-1 transform duration-200"><Facebook size={20} /></a>
+            <a href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" className="hover:text-primary transition-colors hover:-translate-y-1 transform duration-200"><XIcon size={18} /></a>
+            <a href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="hover:text-primary transition-colors hover:-translate-y-1 transform duration-200"><Youtube size={21} /></a>
+            <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-primary transition-colors hover:-translate-y-1 transform duration-200"><Instagram size={20} /></a>
           </div>
         </div>
 
         <div>
-          <h4 className="font-bold mb-4 text-primary tracking-wide">श्रेणियाँ</h4>
+          <h2 className="font-bold mb-4 text-primary tracking-wide text-base">श्रेणियाँ</h2>
           <ul className="space-y-2.5 text-sm opacity-90">
             {Object.entries(CATEGORY_LABELS).map(([k, v]) => (
               <li key={k}>
@@ -267,7 +291,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="font-bold mb-4 text-primary tracking-wide">क्विक लिंक</h4>
+          <h2 className="font-bold mb-4 text-primary tracking-wide text-base">क्विक लिंक</h2>
           <ul className="space-y-2.5 text-sm opacity-90">
             <li><Link to="/videos" className="hover:text-primary hover:pl-1 transition-all duration-200 inline-block">वीडियो</Link></li>
             <li><Link to="/live-tv" className="hover:text-primary hover:pl-1 transition-all duration-200 inline-block">लाइव टीवी</Link></li>
@@ -277,7 +301,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="font-bold mb-4 text-primary tracking-wide">क़ानूनी</h4>
+          <h2 className="font-bold mb-4 text-primary tracking-wide text-base">क़ानूनी</h2>
           <ul className="space-y-2.5 text-sm opacity-90">
             <li><Link to="/privacy" className="hover:text-primary hover:pl-1 transition-all duration-200 inline-block">गोपनीयता नीति</Link></li>
             <li><Link to="/terms" className="hover:text-primary hover:pl-1 transition-all duration-200 inline-block">नियम व शर्तें</Link></li>

@@ -5,14 +5,16 @@ import { ArticleCard, ArticleListItem, SectionHeader } from "@/components/news-u
 import { ChevronLeft, ChevronRight, Play, Loader2, FileText } from "lucide-react";
 
 import { getCachedJson } from "@/lib/api";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "अपनो राजस्थान — हिंदी न्यूज़, राजस्थान की हर ख़बर" },
-      { name: "description", content: "राजस्थान, राष्ट्रीय और अंतरराष्ट्रीय ताज़ा हिंदी ख़बरें, खेल, मनोरंजन, टेक्नोलॉजी और नौकरी की जानकारी।" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "अपनो राजस्थान — हिंदी न्यूज़, राजस्थान की हर ख़बर",
+      description:
+        "राजस्थान, राष्ट्रीय और अंतरराष्ट्रीय ताज़ा हिंदी ख़बरें, खेल, मनोरंजन, टेक्नोलॉजी और नौकरी की जानकारी।",
+      path: "/",
+    }),
   component: HomePage,
 });
 
@@ -26,16 +28,13 @@ function HomePage() {
       .then(([newsData, videoData]) => {
         const formattedNews = newsData.map((n: any) => ({
           ...n,
-          // 👉 MAGIC FIX: Yahan ID ki jagah Slug pass kar diya
-          slug: n.urlSlug && n.urlSlug.trim() !== "" ? n.urlSlug : n.id.toString(), 
+          slug: n.urlSlug && n.urlSlug.trim() !== "" ? n.urlSlug : n.id.toString(),
           image: n.imageUrl || "https://picsum.photos/800/400",
-          excerpt: n.content ? n.content.replace(/<[^>]+>/g, '').substring(0, 120) + "..." : "", 
+          excerpt: n.content ? n.content.replace(/<[^>]+>/g, '').substring(0, 120) + "..." : "",
           category: n.category ? n.category.trim().toLowerCase() : 'rajasthan',
-          publishedAt: n.createdAt || new Date().toISOString(), 
+          publishedAt: n.createdAt || new Date().toISOString(),
           tags: [n.category || "News"]
         }));
-        // The API is already sorted newest-first. Do not reverse it here,
-        // otherwise the oldest article is shown as the latest one.
         setNews(formattedNews);
         const formattedVideos = videoData.map((v: any) => ({
           ...v,
@@ -50,11 +49,15 @@ function HomePage() {
   }, []);
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center bg-surface"><Loader2 className="w-10 h-10 animate-spin text-primary" /></div>;
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-surface">
+        <h1 className="sr-only">अपनो राजस्थान — हिंदी न्यूज़, राजस्थान की हर ख़बर</h1>
+        <Loader2 className="w-10 h-10 animate-spin text-primary" />
+      </div>
+    );
   }
 
   const top = news.slice(0, 3);
-  // "Taaza Khabrein" must begin with the most recently published article.
   const latest = news.slice(0, 8);
   const rajasthan = news.filter(n => n.category === "rajasthan").slice(0, 4);
   const sports = news.filter(n => n.category === "sports").slice(0, 4);
@@ -62,20 +65,23 @@ function HomePage() {
   const tech = news.filter(n => n.category === "technology").slice(0, 3);
   const jobs = news.filter(n => n.category === "jobs").slice(0, 3);
 
-  // Anya Khabar (Jo main categories me nahi hain)
   const mainCategories = ["rajasthan", "sports", "entertainment", "technology", "jobs"];
-  const anyaNews = news.filter(n => !mainCategories.includes(n.category)).slice(0, 12); 
+  const anyaNews = news.filter(n => !mainCategories.includes(n.category)).slice(0, 12);
 
   return (
     <div className="bg-surface">
-      {top.length > 0 && <Hero items={top} />}
+      {top.length > 0 ? (
+        <Hero items={top} />
+      ) : (
+        <h1 className="sr-only">अपनो राजस्थान — हिंदी न्यूज़, राजस्थान की हर ख़बर</h1>
+      )}
 
       <div className="container mx-auto px-4 py-8">
-        
+
         {/* UPPER SECTION: 2/3 Content + 1/3 Sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
           <div className="lg:col-span-2 space-y-10">
-            
+
             <section>
               <SectionHeader title="ताज़ा ख़बरें" to="/national" accent="ताज़ा" />
               <div className="bg-card border border-border rounded-lg min-h-[100px] p-2">
@@ -117,7 +123,7 @@ function HomePage() {
                       </div>
                       <span className="absolute bottom-1 right-1 bg-black/80 text-white text-xs px-1.5 py-0.5 rounded">{v.duration}</span>
                     </div>
-                    <h4 className="text-sm font-semibold mt-2 line-clamp-2">{v.title}</h4>
+                    <h3 className="text-sm font-semibold mt-2 line-clamp-2">{v.title}</h3>
                   </Link>
                 )) : <p className="text-muted-foreground col-span-full">कोई वीडियो नहीं।</p>}
               </div>
@@ -154,7 +160,7 @@ function HomePage() {
                <FileText size={22} className="text-primary" />
                <h2 className="text-2xl font-extrabold">अन्य ख़बरें</h2>
             </div>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-card border border-border p-5 rounded-lg shadow-sm">
               {anyaNews.map((a) => (
                 <ArticleListItem key={`anya-${a.slug}`} a={a} />
@@ -218,7 +224,7 @@ function Hero({ items }: { items: any[] }) {
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-3 text-white">
                 <span className="bg-primary text-xs px-2 py-0.5 rounded">{(CATEGORY_LABELS as any)[it.category] || it.category?.toUpperCase() || "न्यूज़"}</span>
-                <h3 className="font-bold text-sm md:text-base mt-1.5 line-clamp-2">{it.title}</h3>
+                <h2 className="font-bold text-sm md:text-base mt-1.5 line-clamp-2">{it.title}</h2>
               </div>
             </Link>
           ))}
@@ -234,9 +240,9 @@ function TrendingWidget({ items }: { items: any[] }) {
     <aside className="bg-card border border-border rounded-lg overflow-hidden">
       <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
         <div className="w-2 h-2 rounded-full bg-destructive animate-pulse" />
-        <h3 className="font-bold text-lg">ट्रेंडिंग ख़बरें</h3>
+        <h2 className="font-bold text-lg">ट्रेंडिंग ख़बरें</h2>
       </div>
-      <ul className="divide-y divide-border">
+      <ol className="divide-y divide-border">
         {items.map((a, i) => (
           <li key={`trend-${a.slug}`} className="p-4 hover:bg-muted/40 flex gap-4 items-start">
             <span className="text-2xl font-bold text-destructive/80 leading-none">
@@ -249,7 +255,7 @@ function TrendingWidget({ items }: { items: any[] }) {
             </div>
           </li>
         ))}
-      </ul>
+      </ol>
     </aside>
   );
 }
@@ -258,7 +264,9 @@ function MostReadWidget({ items }: { items: any[] }) {
   if (!items || items.length === 0) return null;
   return (
     <aside className="bg-card border border-border rounded-lg overflow-hidden">
-      <div className="bg-primary text-primary-foreground px-4 py-3 font-bold text-lg">सबसे ज़्यादा पढ़ी गईं</div>
+      <div className="bg-primary text-primary-foreground px-4 py-3 font-bold text-lg">
+        <h2>सबसे ज़्यादा पढ़ी गईं</h2>
+      </div>
       <ul className="divide-y divide-border">
         {items.map((a) => (
           <li key={`most-${a.slug}`} className="p-3.5 hover:bg-muted/40">

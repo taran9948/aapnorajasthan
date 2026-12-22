@@ -4,16 +4,15 @@ import { useState, useEffect } from "react";
 import { Loader2 } from "lucide-react";
 
 import { API_BASE_URL } from "@/lib/api";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: [
-      { title: "गोपनीयता नीति — अपनो राजस्थान" },
-      { name: "description", content: "अपनो राजस्थान की गोपनीयता नीति।" },
-      { property: "og:title", content: "गोपनीयता नीति — अपनो राजस्थान" },
-      { property: "og:description", content: "हम आपकी जानकारी कैसे एकत्र, उपयोग और सुरक्षित रखते हैं।" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "गोपनीयता नीति — अपनो राजस्थान",
+      description: "अपनो राजस्थान की गोपनीयता नीति — हम आपकी जानकारी कैसे एकत्र, उपयोग और सुरक्षित रखते हैं।",
+      path: "/privacy",
+    }),
   component: PrivacyPage,
 });
 
@@ -21,7 +20,6 @@ function PrivacyPage() {
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(true);
 
-  // 👉 Admin panel ka data database se la rahe hain
   useEffect(() => {
     fetch(`${API_BASE_URL}/api/pages/current`)
       .then(res => res.json())
@@ -44,7 +42,6 @@ function PrivacyPage() {
             <div className="flex justify-center p-10"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>
           ) : (
             <div className="whitespace-pre-wrap text-lg leading-relaxed text-foreground/90">
-              {/* 👉 Yahan dynamic text dikhega */}
               {content || "अभी कोई जानकारी नहीं डाली गई है। एडमिन पैनल से जानकारी अपडेट करें।"}
             </div>
           )}
