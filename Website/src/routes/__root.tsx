@@ -10,6 +10,9 @@ import {
   websiteSchema,
 } from "@/lib/seo";
 
+const GTM_ID = "GTM-NRZBP4G2";
+const GTM_HEAD_SCRIPT = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`;
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center bg-background px-4">
@@ -43,6 +46,10 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      {
+        name: "google-site-verification",
+        content: "fMZN7CQNF18ez2Q7w6PYLgoM2QwgLpqsi1ahahrcT5g",
+      },
       { title: "अपनो राजस्थान — हिंदी न्यूज़ | राजस्थान, देश, दुनिया" },
       {
         name: "description",
@@ -77,7 +84,11 @@ export const Route = createRootRoute({
         href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap",
       },
     ],
-    scripts: [jsonLdScript(organizationSchema), jsonLdScript(websiteSchema)],
+    scripts: [
+      { children: GTM_HEAD_SCRIPT },
+      jsonLdScript(organizationSchema),
+      jsonLdScript(websiteSchema),
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -91,6 +102,14 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         {children}
         <Scripts />
       </body>
