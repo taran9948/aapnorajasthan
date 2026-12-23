@@ -54,7 +54,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "अपनो राजस्थान — राजस्थान, राष्ट्रीय, अंतरराष्ट्रीय, खेल, मनोरंजन, टेक्नोलॉजी और नौकरी की ताज़ा हिंदी ख़बरें।",
+          "Aapno Rajasthan News पर पढ़ें राजस्थान की ताज़ा खबरें, राजनीति, देश-दुनिया, शिक्षा, सरकारी नौकरी, योजनाएं, खेल, मनोरंजन और मौसम की हर अपडेट।",
       },
       {
         name: "robots",
@@ -64,13 +64,21 @@ export const Route = createRootRoute({
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: "hi_IN" },
       { property: "og:title", content: "अपनो राजस्थान — हिंदी न्यूज़" },
-      { property: "og:description", content: "राजस्थान, देश और दुनिया की ताज़ा हिंदी ख़बरें।" },
+      {
+        property: "og:description",
+        content:
+          "Aapno Rajasthan News पर पढ़ें राजस्थान की ताज़ा खबरें, राजनीति, देश-दुनिया, शिक्षा, सरकारी नौकरी, योजनाएं, खेल, मनोरंजन और मौसम की हर अपडेट।",
+      },
       { property: "og:type", content: "website" },
       { property: "og:image", content: SITE_LOGO_URL },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@apnorajdigi_2" },
       { name: "twitter:title", content: "अपनो राजस्थान — हिंदी न्यूज़" },
-      { name: "twitter:description", content: "राजस्थान, देश और दुनिया की ताज़ा हिंदी ख़बरें।" },
+      {
+        name: "twitter:description",
+        content:
+          "Aapno Rajasthan News पर पढ़ें राजस्थान की ताज़ा खबरें, राजनीति, देश-दुनिया, शिक्षा, सरकारी नौकरी, योजनाएं, खेल, मनोरंजन और मौसम की हर अपडेट।",
+      },
       { name: "twitter:image", content: SITE_LOGO_URL },
     ],
     links: [

@@ -5,10 +5,10 @@ export const SITE_LOGO_URL = `${SITE_URL}/aapno-rajasthan-logo.png`;
 export const SITE_FAVICON_URL = `${SITE_URL}/aapno-rajasthan-favicon.png`;
 
 export const SOCIAL_LINKS = {
-  facebook: "https://www.facebook.com/Apnorajasthan01/?rdid=QjEEc3IwYdwkXZSm",
+  facebook: "https://www.facebook.com/aapnoRajasthanDigitalNews",
   x: "https://x.com/apnorajdigi_2",
   youtube: "https://www.youtube.com/@aapnoRajasthanDigitalNews",
-  instagram: "https://www.instagram.com/aapno.rajasthan12/",
+  instagram: "https://www.instagram.com/aapnorajaathandigitalnews",
 } as const;
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
